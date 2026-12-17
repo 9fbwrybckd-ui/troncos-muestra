@@ -15,7 +15,7 @@ body{margin:0;background:var(--p);color:var(--t);font:17px/1.5 system-ui,-apple-
 header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
 header b{font:700 20px Georgia,serif;color:var(--v)}
 header a{color:var(--v);font-weight:700;text-decoration:none;border-bottom:2px solid var(--m);padding:10px 0}
-.hero{background:var(--v);color:#fff;padding:56px 0 0;border-bottom:8px solid var(--m)}
+.hero{background:linear-gradient(90deg,rgba(18,32,80,.94) 0%,rgba(18,32,80,.82) 55%,rgba(18,32,80,.55) 100%),url(img/salon.webp) center/cover;color:#fff;padding:56px 0 0;border-bottom:8px solid var(--m)}
 .zona{color:#ffd0d2;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
 h1{font:700 clamp(40px,10vw,80px)/1.02 Georgia,"Times New Roman",serif;margin:0 0 16px}
 .hero .w>div:first-child{padding-bottom:40px}
@@ -29,6 +29,14 @@ h2{font:700 clamp(28px,6vw,40px)/1.1 Georgia,serif;color:var(--v);margin:0 0 20p
 ol{margin:0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:n}
 ol li{counter-increment:n;padding-left:56px;position:relative}
 ol li::before{content:counter(n);position:absolute;left:0;top:-4px;font:700 38px Georgia,serif;color:var(--m)}
+.gal{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.gal figure{margin:0;overflow:hidden;border-radius:4px;position:relative}
+.gal img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.gal figure:hover img{transform:scale(1.05)}
+.gal .gr{grid-column:1/-1;aspect-ratio:16/9}
+.gal figure:not(.gr){aspect-ratio:1}
+.gal figcaption{position:absolute;left:0;bottom:0;background:var(--m);color:#fff;font-size:14px;padding:4px 10px}
+@media(min-width:760px){.gal{grid-template-columns:2fr 1fr 1fr}.gal .gr{grid-column:auto;grid-row:span 2;aspect-ratio:auto}}
 .cot{background:#fff;border-top:1px solid #e3d8c6;border-bottom:1px solid #e3d8c6}
 .cot .w{max-width:640px}
 fieldset{border:0;padding:0;margin:0 0 24px}
@@ -93,6 +101,16 @@ footer b{font:700 22px Georgia,serif;color:#fff;display:block;margin-bottom:6px}
 <div class="grid" id="inc0"></div>
 </div></section>
 
+<section><div class="w">
+<h2>El salón</h2>
+<div class="gal">
+<figure class="gr"><img src="img/salon.webp" alt="Salón Los Troncos armado para una fiesta, con alfombra roja, cortinas rosadas y mesas decoradas"><figcaption>Armado para quince años</figcaption></figure>
+<figure><img src="img/sala2.webp" alt="Pista y mesas del salón con luces de colores"><figcaption>Pista de baile</figcaption></figure>
+<figure><img src="img/sala3.webp" alt="Vista del salón de noche con las mesas al fondo"><figcaption>De noche</figcaption></figure>
+<figure><img src="img/sala4.webp" alt="Galpón amplio del salón con techo alto"><figcaption>Espacio amplio</figcaption></figure>
+</div>
+</div></section>
+
 <section class="cot" id="cotizar"><div class="w">
 <h2>Cotizá tu evento</h2>
 <div id="sala" role="img" aria-label="Vista en 3D del salón con las mesas que necesitás"><small id="salaT"></small></div>
@@ -141,7 +159,7 @@ footer b{font:700 22px Georgia,serif;color:#fff;display:block;margin-bottom:6px}
 <b>Salón de Eventos Los Troncos</b>
 Km 9, doble vía a La Guardia, Santa Cruz de la Sierra<br>
 WhatsApp: <a href="https://wa.me/59170956114">70956114</a><br><br>
-<small>Página de muestra hecha por Brandwave para mostrar cómo recibirían las consultas. No es la página oficial del salón.</small>
+<small>Fotos tomadas de la página pública de Facebook del salón.<br>Página de muestra hecha por Brandwave para mostrar cómo recibirían las consultas. No es la página oficial del salón.</small>
 </div></footer>
 
 <script>
@@ -172,7 +190,7 @@ cotizar();
 
 /* aparecer al bajar */
 const ojo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), ojo.unobserve(e.target))), {threshold: .15});
-document.querySelectorAll('section h2, .grid div, ol li, #res').forEach(e => { e.classList.add('r'); ojo.observe(e); });
+document.querySelectorAll('section h2, .grid div, ol li, #res, .gal figure').forEach(e => { e.classList.add('r'); ojo.observe(e); });
 
 /* sala en 3D: una mesa cada 10 personas; se carga después de la página */
 const MESAS = 30, POS = [];
