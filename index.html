@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Salón de Eventos Los Troncos · Santa Cruz</title>
 <style>
-:root{--noche:#0f1a3d;--rosa:#e8648a;--rojo:#b3202a;--luz:#ffd98a;--crema:#fbf6ee;--tinta:#1c1420}
+:root{--noche:#22398a;--rosa:#c8262d;--rojo:#c8262d;--luz:#ffd98a;--crema:#fbf6ee;--tinta:#1c1420}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--crema);color:var(--tinta);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -19,22 +19,22 @@ a{color:inherit}
 #alf{position:fixed;left:0;top:0;width:6px;height:100%;background:linear-gradient(var(--rojo),#7d1219);transform-origin:top;transform:scaleY(var(--p,0));z-index:20}
 
 /* portada */
-.hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;color:#fff;background:linear-gradient(180deg,rgba(15,26,61,.55) 0%,rgba(15,26,61,.2) 35%,rgba(15,26,61,.92) 100%),url(img/salon.webp) 62% center/cover;overflow:hidden}
+.hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;color:#fff;background:linear-gradient(180deg,rgba(24,36,92,.55) 0%,rgba(24,36,92,.2) 35%,rgba(24,36,92,.92) 100%),url(img/salon.webp) 62% center/cover;overflow:hidden}
 .luces{position:absolute;inset:0 0 auto;height:44px;background:radial-gradient(circle,var(--luz) 0 3px,transparent 4px) 0 16px/36px 44px repeat-x;filter:drop-shadow(0 0 6px var(--luz));animation:titila 3s ease-in-out infinite alternate}
 @keyframes titila{to{opacity:.4}}
 .hero .w{position:relative;padding-top:120px;padding-bottom:48px;width:100%}
 .hero nav{position:absolute;top:56px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:0 auto;padding:0 20px}
-.hero nav b{font:italic 700 22px Georgia,serif}
+.marca{display:block;height:58px;width:auto;border-radius:6px;background:#fff}
 .hero nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid #fff;border-radius:99px;text-decoration:none;font-weight:700;font-size:15px}
 .zona{margin:0 0 10px;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--luz)}
 h1{font:700 clamp(46px,12vw,110px)/.95 Georgia,"Times New Roman",serif;margin:0 0 20px}
 h1 span{display:block;overflow:hidden;padding-bottom:.08em}
 h1 span i{display:block;font-style:normal;animation:sube 1s cubic-bezier(.2,.8,.2,1) both}
-h1 span:nth-child(2) i{animation-delay:.14s;font-style:italic;font-weight:400;color:#ffb3c7}
+h1 span:nth-child(2) i{animation-delay:.14s;font-style:italic;font-weight:400;color:#ffd0d3}
 @keyframes sube{from{transform:translateY(105%)}}
 .baj{font-size:19px;max-width:30em;margin:0 0 28px;color:#eef0ff}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border:0;border-radius:99px;background:var(--rosa);color:#fff;font:700 18px system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
-.btn:hover{transform:translateY(-2px);background:#d9507a}
+.btn:hover{transform:translateY(-2px);background:#a81d24}
 
 /* secciones */
 section{padding:72px 0}
@@ -42,6 +42,13 @@ h2{font:700 clamp(30px,6.5vw,52px)/1.05 Georgia,serif;margin:0 0 28px}
 h2 em{color:var(--rosa);font-weight:400}
 .kicker{display:block;font:700 13px system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--rojo);margin-bottom:8px}
 
+/* cinta tricolor como su afiche */
+.cinta{background:var(--noche);color:#fff;border-top:8px solid var(--rojo);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;padding:16px 20px;font:700 clamp(14px,3.6vw,19px) system-ui;text-transform:uppercase;letter-spacing:.05em}
+.cinta span+span::before{content:"·";margin-right:22px;color:var(--luz)}
+.fach{display:grid;gap:14px;align-items:center}
+.fach img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 14px 34px -16px rgba(24,36,92,.5)}
+.fach .afiche{max-width:340px;margin:0 auto;border:6px solid #fff}
+@media(min-width:760px){.fach{grid-template-columns:1.3fr 1fr}}
 /* incluye: lista numerada grande */
 .inc{background:var(--noche);color:#fff}
 .inc h2{color:#fff}
@@ -57,11 +64,11 @@ h2 em{color:var(--rosa);font-weight:400}
 .gal figure:hover img{transform:scale(1.06)}
 .gal .gr{grid-column:1/-1;aspect-ratio:16/10}
 .gal figure:not(.gr){aspect-ratio:1}
-.gal figcaption{position:absolute;left:0;bottom:0;right:0;padding:28px 14px 10px;background:linear-gradient(transparent,rgba(15,26,61,.85));color:#fff;font-size:15px}
+.gal figcaption{position:absolute;left:0;bottom:0;right:0;padding:28px 14px 10px;background:linear-gradient(transparent,rgba(24,36,92,.85));color:#fff;font-size:15px}
 @media(min-width:760px){.gal{grid-template-columns:2fr 1fr 1fr}.gal .gr{grid-column:auto;grid-row:span 2;aspect-ratio:auto}}
 
 /* cotizador como invitación */
-.cot{background:linear-gradient(135deg,#f9d9e3,#fbf6ee 60%)}
+.cot{background:linear-gradient(135deg,#e6ebfa,#fbf6ee 60%)}
 .ticket{max-width:640px;margin:0 auto;background:#fff;border-radius:14px;box-shadow:0 20px 50px -20px rgba(15,26,61,.35);padding:28px 22px 24px;position:relative;border-top:8px solid var(--rosa)}
 #sala{position:relative;height:300px;margin:0 -22px 20px;background:linear-gradient(#f3e7ea,#fff);touch-action:pan-y}
 #sala canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -109,7 +116,7 @@ footer a{color:#fff;display:inline-block;min-height:44px;line-height:44px}
 
 <header class="hero">
 <div class="luces"></div>
-<nav><b>Los Troncos</b><a href="#cotizar">Cotizar mi fecha</a></nav>
+<nav><img class="marca" src="img/marca.webp" alt="Salón de Eventos Los Troncos" width="192" height="80"><a href="#cotizar">Cotizar mi fecha</a></nav>
 <div class="w">
 <p class="zona">Km 9, doble vía a La Guardia</p>
 <h1><span><i>Tu fiesta,</i></span><span><i>a lo grande.</i></span></h1>
@@ -117,6 +124,8 @@ footer a{color:#fff;display:inline-block;min-height:44px;line-height:44px}
 <a class="btn" href="#cotizar">Cotizar mi fecha</a>
 </div>
 </header>
+
+<div class="cinta" aria-label="Eventos que se hacen en el salón"><span>Matrimonios</span><span>Cumpleaños</span><span>Bautizos</span><span>Graduaciones</span><span>15 años</span><span>Reuniones sociales</span></div>
 
 <section class="inc"><div class="w">
 <span class="kicker" style="color:var(--luz)">Todo listo para tu día</span>
@@ -132,6 +141,15 @@ footer a{color:#fff;display:inline-block;min-height:44px;line-height:44px}
 <figure><img src="img/sala2.webp" alt="Pista y mesas del salón con luces de colores"><figcaption>Pista de baile</figcaption></figure>
 <figure><img src="img/sala3.webp" alt="Vista del salón de noche con las mesas al fondo"><figcaption>De noche</figcaption></figure>
 <figure><img src="img/sala4.webp" alt="Galpón amplio del salón con techo alto"><figcaption>Espacio amplio</figcaption></figure>
+</div>
+</div></section>
+
+<section><div class="w">
+<span class="kicker">Así los encontrás</span>
+<h2>Km 9, <em>doble vía a La Guardia</em></h2>
+<div class="fach">
+<img src="img/fachada.webp" alt="Fachada del salón Los Troncos, roja y blanca, con portón amarillo" width="384" height="150">
+<img class="afiche" src="img/logo.webp" alt="Afiche del Salón de Eventos Los Troncos con sus servicios y teléfonos" width="480" height="480">
 </div>
 </div></section>
 
@@ -184,7 +202,7 @@ footer a{color:#fff;display:inline-block;min-height:44px;line-height:44px}
 </div></section>
 
 <footer><div class="w">
-<b>Salón de Eventos Los Troncos</b>
+<img class="marca" src="img/marca.webp" alt="Salón de Eventos Los Troncos" width="192" height="80" style="margin-bottom:14px">
 Km 9, doble vía a La Guardia, Santa Cruz de la Sierra<br>
 WhatsApp: <a href="https://wa.me/59170956114">70956114</a><br><br>
 <small>Fotos tomadas de la página pública de Facebook del salón.<br>Página de muestra hecha por Brandwave para mostrar cómo recibirían las consultas. No es la página oficial del salón.</small>
@@ -262,12 +280,12 @@ async function cargarSala() {
   const sol = new THREE.DirectionalLight(0xffffff, .9); sol.position.set(6, 12, 5); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024);
   Object.assign(sol.shadow.camera, {left: -14, right: 14, top: 14, bottom: -14}); s.add(sol);
   const piso = new THREE.Mesh(new THREE.CircleGeometry(11, 48), new THREE.MeshStandardMaterial({color: 0xf1e8ee})); piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; g.add(piso);
-  const alfombra = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 20), new THREE.MeshStandardMaterial({color: 0xb3202a})); alfombra.rotation.x = -Math.PI / 2; alfombra.position.y = .01; alfombra.receiveShadow = true; g.add(alfombra);
+  const alfombra = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 20), new THREE.MeshStandardMaterial({color: 0xc8262d})); alfombra.rotation.x = -Math.PI / 2; alfombra.position.y = .01; alfombra.receiveShadow = true; g.add(alfombra);
   const inst = (geo, color, max) => { const o = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({color, roughness: .8}), max); o.castShadow = true; o.receiveShadow = true; g.add(o); return o; };
-  const manteles = inst(new THREE.CylinderGeometry(.6, .6, .74, 20), 0xe8648a, MESAS);
+  const manteles = inst(new THREE.CylinderGeometry(.6, .6, .74, 20), 0xc8262d, MESAS);
   const sillas = inst(new THREE.BoxGeometry(.3, .5, .3), 0xfbf6ee, MESAS * 10);
   const flores = inst(new THREE.SphereGeometry(.16, 10, 8), 0xffd98a, MESAS);
-  const dj = new THREE.Mesh(new THREE.BoxGeometry(3.2, .5, 1.4), new THREE.MeshStandardMaterial({color: 0x0f1a3d})); dj.position.set(0, .25, -8.2); dj.castShadow = true; g.add(dj);
+  const dj = new THREE.Mesh(new THREE.BoxGeometry(3.2, .5, 1.4), new THREE.MeshStandardMaterial({color: 0x22398a})); dj.position.set(0, .25, -8.2); dj.castShadow = true; g.add(dj);
   const luz = new THREE.PointLight(0xffb347, 0, 14); luz.position.set(0, 2.2, -7); g.add(luz);
   sala = {r, cam, manteles, sillas, flores, dj, luz};
   let vis = true, arr = false, rot = -.4, vel = 0, x0 = 0;
