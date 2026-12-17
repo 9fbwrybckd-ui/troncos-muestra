@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Salón de Eventos Los Troncos · Santa Cruz</title>
 <style>
-:root{--v:#1f3a2b;--m:#b5793f;--p:#f6f0e6;--t:#2a2118}
+:root{--v:#1b2f6b;--m:#c8262d;--p:#faf6ef;--t:#241a14;--w:#8a5a2b}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--p);color:var(--t);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -15,9 +15,10 @@ body{margin:0;background:var(--p);color:var(--t);font:17px/1.5 system-ui,-apple-
 header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
 header b{font:700 20px Georgia,serif;color:var(--v)}
 header a{color:var(--v);font-weight:700;text-decoration:none;border-bottom:2px solid var(--m);padding:10px 0}
-.hero{background:var(--v);color:#fff;padding:56px 0 64px}
-.zona{color:#e2b37c;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
-h1{font:700 clamp(40px,10vw,76px)/1.02 Georgia,"Times New Roman",serif;margin:0 0 16px;max-width:12em}
+.hero{background:var(--v);color:#fff;padding:56px 0 0;border-bottom:8px solid var(--m)}
+.zona{color:#ffd0d2;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+h1{font:700 clamp(40px,10vw,80px)/1.02 Georgia,"Times New Roman",serif;margin:0 0 16px}
+.hero .w>div:first-child{padding-bottom:40px}
 .hero p.baj{font-size:19px;max-width:30em;margin:0 0 28px;opacity:.9}
 .btn{display:inline-block;min-height:52px;padding:14px 26px;border:0;border-radius:6px;background:var(--m);color:#fff;font:700 18px system-ui,sans-serif;text-decoration:none;cursor:pointer}
 section{padding:52px 0}
@@ -50,12 +51,12 @@ input[type=range]{width:100%;accent-color:var(--v);height:44px}
 #res button{width:100%}
 .hero{position:relative;overflow:hidden}
 .hero .w{position:relative;z-index:1}
-.arboles{position:absolute;right:-30px;bottom:0;height:100%;width:min(60%,520px);opacity:.55;z-index:0}
-.arboles g{transform-box:fill-box;transform-origin:50% 100%;animation:mece 6s ease-in-out infinite alternate}
-.arboles g:nth-child(2){animation-duration:8s;animation-delay:-2s}
-.arboles g:nth-child(3){animation-duration:7s;animation-delay:-4s}
-@keyframes mece{to{transform:rotate(2.2deg)}}
-.luces{position:absolute;inset:0 0 auto;height:40px;z-index:0;background:radial-gradient(circle,#ffd98a 0 3px,transparent 4px) 0 14px/34px 40px repeat-x;animation:titila 3s ease-in-out infinite alternate}
+.hg{display:grid;gap:0;align-items:end}
+@media(min-width:760px){.hg{grid-template-columns:1.1fr .9fr}}
+#tronco{height:300px;touch-action:pan-y;cursor:grab;position:relative}
+#tronco canvas{position:absolute;inset:0;width:100%;height:100%}
+h1 span:nth-child(2) i{color:#ff7b80}
+.luces{position:absolute;inset:0 0 auto;height:40px;z-index:0;background:radial-gradient(circle,#ffffff 0 3px,transparent 4px) 0 14px/34px 40px repeat-x;animation:titila 3s ease-in-out infinite alternate}
 @keyframes titila{to{opacity:.45}}
 h1 span{display:block;overflow:hidden}
 h1 span i{display:block;font-style:normal;animation:sube .9s cubic-bezier(.2,.8,.2,1) both}
@@ -69,7 +70,7 @@ h1 span:nth-child(3) i{animation-delay:.24s}
 #sala{position:relative;height:320px;margin:0 -18px 22px;background:linear-gradient(#e8dfcc,#f6f0e6);touch-action:pan-y}
 #sala canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #sala small{position:absolute;left:18px;bottom:10px;background:rgba(255,255,255,.85);padding:4px 10px;border-radius:4px;font-size:14px}
-@media (prefers-reduced-motion:reduce){.arboles g,.luces,h1 span i{animation:none}.r{opacity:1;translate:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.luces,h1 span i{animation:none}.r{opacity:1;translate:none;transition:none}}
 footer{background:var(--t);color:#e9dfcf;padding:40px 0;font-size:15px}
 footer a{color:#fff}
 footer b{font:700 22px Georgia,serif;color:#fff;display:block;margin-bottom:6px}
@@ -80,17 +81,12 @@ footer b{font:700 22px Georgia,serif;color:#fff;display:block;margin-bottom:6px}
 <div class="w"><header><b>Los Troncos</b><a href="#cotizar">Cotizar mi fecha</a></header></div>
 
 <div class="hero"><div class="luces"></div>
-<svg class="arboles" viewBox="0 0 400 420" aria-hidden="true" preserveAspectRatio="xMaxYMax meet">
-<g><rect x="60" y="150" width="22" height="270" rx="9" fill="#12261b"/><ellipse cx="71" cy="130" rx="68" ry="92" fill="#2f5a40"/><ellipse cx="40" cy="170" rx="44" ry="58" fill="#3f7152"/></g>
-<g><rect x="190" y="90" width="28" height="330" rx="11" fill="#0e1f16"/><ellipse cx="204" cy="86" rx="84" ry="108" fill="#285038"/><ellipse cx="240" cy="140" rx="52" ry="62" fill="#3a684b"/></g>
-<g><rect x="320" y="190" width="20" height="230" rx="8" fill="#12261b"/><ellipse cx="330" cy="170" rx="58" ry="78" fill="#2f5a40"/></g>
-</svg>
-<div class="w">
+<div class="w hg"><div>
 <p class="zona">Km 9, doble vía a La Guardia</p>
-<h1><span><i>Tu fiesta,</i></span><span><i>entre árboles</i></span><span><i>y sin apuros.</i></span></h1>
-<p class="baj">Salón de eventos para cumpleaños, bodas, quince años y reuniones de empresa. Mirá cuánto sale tu fecha en un minuto, sin esperar que te respondan.</p>
+<h1><span><i>Salón de eventos</i></span><span><i>Los Troncos</i></span></h1>
+<p class="baj">Matrimonios, cumpleaños, quince años, bautizos y reuniones sociales. Mirá cuánto sale tu fecha en un minuto, sin esperar que te respondan.</p>
 <a class="btn" href="#cotizar">Cotizar mi fecha</a>
-</div></div>
+</div><div id="tronco" role="img" aria-label="Tronco de madera en 3D, giralo con el dedo"></div></div></div>
 
 <section><div class="w">
 <h2>Lo que incluye</h2>
@@ -215,12 +211,12 @@ async function cargarSala() {
   s.add(new THREE.HemisphereLight(0xfff4e0, 0x6b8a62, .9));
   const sol = new THREE.DirectionalLight(0xffffff, .9); sol.position.set(6, 12, 5); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024);
   Object.assign(sol.shadow.camera, {left: -14, right: 14, top: 14, bottom: -14}); s.add(sol);
-  const piso = new THREE.Mesh(new THREE.CircleGeometry(11, 48), new THREE.MeshStandardMaterial({color: 0xd9cfb6})); piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; g.add(piso);
+  const piso = new THREE.Mesh(new THREE.CircleGeometry(11, 48), new THREE.MeshStandardMaterial({color: 0xe3d9c3})); piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; g.add(piso);
   const inst = (geo, color, max) => { const o = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({color, roughness: .8}), max); o.castShadow = true; o.receiveShadow = true; g.add(o); return o; };
   const manteles = inst(new THREE.CylinderGeometry(.6, .6, .74, 20), 0xfbf7ef, MESAS);
   const sillas = inst(new THREE.BoxGeometry(.3, .5, .3), 0x8a5a2b, MESAS * 10);
-  const flores = inst(new THREE.SphereGeometry(.16, 10, 8), 0xd9577a, MESAS);
-  const dj = new THREE.Mesh(new THREE.BoxGeometry(3.2, .5, 1.4), new THREE.MeshStandardMaterial({color: 0x2a2118})); dj.position.set(0, .25, -8.2); dj.castShadow = true; g.add(dj);
+  const flores = inst(new THREE.SphereGeometry(.16, 10, 8), 0xc8262d, MESAS);
+  const dj = new THREE.Mesh(new THREE.BoxGeometry(3.2, .5, 1.4), new THREE.MeshStandardMaterial({color: 0x1b2f6b})); dj.position.set(0, .25, -8.2); dj.castShadow = true; g.add(dj);
   const luz = new THREE.PointLight(0xffb347, 0, 14); luz.position.set(0, 2.2, -7); g.add(luz);
   sala = {r, cam, manteles, sillas, flores, dj, luz};
   let vis = true, arr = false, rot = -.4, vel = 0, x0 = 0;
@@ -231,8 +227,29 @@ async function cargarSala() {
   host.addEventListener('pointermove', e => { if (arr) { vel = (e.clientX - x0) * .006; x0 = e.clientX; rot += vel; } });
   host.addEventListener('pointerup', () => arr = false);
   const calma = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  pintarSala();
+  pintarSala(); cargarTronco();
   (function bucle() { requestAnimationFrame(bucle); if (!vis) return; if (!arr) { vel *= .95; rot += vel + (calma ? 0 : .002); } g.rotation.y = rot; r.render(s, cam); })();
+}
+function cargarTronco() {
+  const host = $('#tronco'), r = new THREE.WebGLRenderer({antialias: true, alpha: true});
+  r.setPixelRatio(Math.min(devicePixelRatio, 1.5)); host.append(r.domElement);
+  const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, .1, 50); cam.position.set(0, 1.2, 6); cam.lookAt(0, 0, 0);
+  s.add(new THREE.HemisphereLight(0xffffff, 0x5a3a1c, .55)); const sol = new THREE.DirectionalLight(0xfff1dc, .85); sol.position.set(3, 4, 5); s.add(sol);
+  const tex = (f, w = 512, h = 512) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+  const corteza = tex((x, w, h) => { x.fillStyle = '#6b4423'; x.fillRect(0, 0, w, h); for (let i = 0; i < 70; i++) { x.fillStyle = `rgba(${30 + i % 40},${18 + i % 20},8,.55)`; x.fillRect(Math.random() * w, 0, 3 + Math.random() * 9, h); } });
+  const aros = tex((x, w, h) => { for (let r = 256; r > 0; r -= 9) { x.fillStyle = r % 18 ? '#c58f55' : '#9d6a35'; x.beginPath(); x.arc(256, 256, r, 0, 7); x.fill(); } x.fillStyle = '#8a5a2b'; x.beginPath(); x.arc(256, 256, 8, 0, 7); x.fill(); });
+  const tr = new THREE.Mesh(new THREE.CylinderGeometry(1, 1.04, 2.6, 40), [new THREE.MeshStandardMaterial({map: corteza, roughness: .95}), new THREE.MeshStandardMaterial({map: aros}), new THREE.MeshStandardMaterial({map: aros})]);
+  const g = new THREE.Group(); tr.rotation.z = Math.PI / 2; g.add(tr);
+  const cinta = new THREE.Mesh(new THREE.TorusGeometry(1.06, .07, 8, 40), new THREE.MeshStandardMaterial({color: 0xc8262d})); cinta.rotation.y = Math.PI / 2; cinta.position.x = -.5; g.add(cinta);
+  const azul = cinta.clone(); azul.material = new THREE.MeshStandardMaterial({color: 0x1b2f6b}); azul.position.x = .5; g.add(azul);
+  g.rotation.set(.35, -.6, .1); s.add(g);
+  let vis = true, arr = false, x0 = 0, vel = 0; new IntersectionObserver(e => vis = e[0].isIntersecting).observe(host);
+  const medir = () => { r.setSize(host.clientWidth, host.clientHeight, false); cam.aspect = host.clientWidth / host.clientHeight; cam.updateProjectionMatrix(); }; medir(); addEventListener('resize', medir);
+  host.addEventListener('pointerdown', e => { arr = true; x0 = e.clientX; host.setPointerCapture(e.pointerId); });
+  host.addEventListener('pointermove', e => { if (arr) { vel = (e.clientX - x0) * .01; x0 = e.clientX; g.rotation.y += vel; } });
+  host.addEventListener('pointerup', () => arr = false);
+  const calma = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  (function bucle(t) { requestAnimationFrame(bucle); if (!vis) return; if (!arr) { vel *= .95; g.rotation.y += vel + (calma ? 0 : .006); } g.position.y = calma ? 0 : Math.sin(t / 800) * .08; r.render(s, cam); })(0);
 }
 document.querySelectorAll('input').forEach(i => i.addEventListener('input', pintarSala));
 addEventListener('load', cargarSala);
