@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Salón Los Troncos · Cotizá tu evento</title>
+<style>
+:root{--v:#1f3a2b;--m:#b5793f;--p:#f6f0e6;--t:#2a2118}
+*{box-sizing:border-box}
+body{margin:0;background:var(--p);color:var(--t);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.aviso{margin:0;padding:10px 16px;background:var(--t);color:#fff;font-size:14px;text-align:center}
+main{max-width:640px;margin:0 auto;padding:28px 18px 60px}
+.zona{color:var(--m);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+h1{font:700 clamp(34px,9vw,52px)/1.05 Georgia,"Times New Roman",serif;color:var(--v);margin:0 0 10px}
+.baj{margin:0 0 28px;color:#5b4d3e}
+fieldset{border:0;padding:0;margin:0 0 24px}
+legend,label.t{display:block;font-weight:700;margin-bottom:8px}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.op input{position:absolute;opacity:0}
+.op span{display:block;padding:12px 16px;min-height:44px;border:2px solid var(--v);border-radius:6px;cursor:pointer}
+.op input:checked+span{background:var(--v);color:#fff}
+.op input:focus-visible+span,input[type=date]:focus-visible,input[type=range]:focus-visible,button:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+input[type=date]{font:inherit;padding:12px;min-height:44px;border:2px solid var(--v);border-radius:6px;background:#fff;width:100%}
+input[type=range]{width:100%;accent-color:var(--v);height:44px}
+.n{font:700 40px Georgia,serif;color:var(--v)}
+.ext{display:flex;gap:12px;align-items:center;min-height:44px}
+.ext input{width:22px;height:22px;accent-color:var(--v)}
+#res{background:var(--v);color:#fff;border-radius:8px;padding:24px 22px;margin-top:8px}
+#res h2{margin:0;font:400 15px sans-serif;opacity:.8;letter-spacing:.06em;text-transform:uppercase}
+#tot{font:700 clamp(44px,13vw,64px)/1.1 Georgia,serif;margin:4px 0 2px}
+#nota{margin:0 0 16px;opacity:.85;font-size:15px}
+#res ul{margin:0 0 20px;padding-left:20px}
+#res li{margin:3px 0}
+button{width:100%;min-height:52px;border:0;border-radius:6px;background:var(--m);color:#fff;font:700 18px inherit;cursor:pointer}
+.pie{margin-top:24px;font-size:14px;color:#6c5d4c}
+</style>
+</head>
+<body>
+<p class="aviso">Muestra hecha por Brandwave. Los precios y lo incluido son de ejemplo: los define el salón.</p>
+<main>
+<p class="zona">Km 9, doble vía a La Guardia</p>
+<h1>Salón de Eventos Los Troncos</h1>
+<p class="baj">Elegí la fecha y cuántas personas son. Te mostramos al instante el precio y lo que incluye.</p>
+
+<fieldset>
+<legend>¿Qué vas a celebrar?</legend>
+<div class="op" id="tipo">
+<label><input type="radio" name="tipo" value="Cumpleaños" checked><span>Cumpleaños</span></label>
+<label><input type="radio" name="tipo" value="Boda"><span>Boda</span></label>
+<label><input type="radio" name="tipo" value="Quince años"><span>Quince años</span></label>
+<label><input type="radio" name="tipo" value="Empresa"><span>Evento de empresa</span></label>
+</div>
+</fieldset>
+
+<fieldset>
+<label class="t" for="fecha">¿Qué día?</label>
+<input type="date" id="fecha">
+</fieldset>
+
+<fieldset>
+<label class="t" for="inv">¿Cuántas personas? <span class="n" id="invn">100</span></label>
+<input type="range" id="inv" min="30" max="300" step="10" value="100">
+</fieldset>
+
+<fieldset>
+<legend>Extras</legend>
+<label class="ext"><input type="checkbox" id="dj" data-p="800"> Sonido y DJ (+ Bs 800)</label>
+<label class="ext"><input type="checkbox" id="dec" data-p="600"> Decoración de mesas (+ Bs 600)</label>
+</fieldset>
+
+<section id="res" aria-live="polite">
+<h2>Tu cotización</h2>
+<div id="tot"></div>
+<p id="nota"></p>
+<ul id="inc"></ul>
+<button id="pedir">Reservar esta fecha por WhatsApp</button>
+</section>
+<p class="pie">La fecha queda sujeta a confirmación del salón. Esta página es una muestra de cómo recibiría las consultas de sus clientes.</p>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const BASE = 3500, HASTA = 100, EXTRA = 20, FINDE = 500;
+const INCLUYE = ['Salón y jardín por 6 horas', 'Mesas, sillas y mantelería', 'Estacionamiento', 'Baños y personal de limpieza'];
+const bs = n => 'Bs ' + n.toLocaleString('es-BO');
+const hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
+$('#fecha').min = hoy.toISOString().slice(0, 10);
+
+function cotizar() {
+  const n = +$('#inv').value, f = $('#fecha').value;
+  const dia = f ? new Date(f + 'T12:00').getDay() : null;
+  const finde = dia === 5 || dia === 6 || dia === 0;
+  const extras = [...document.querySelectorAll('[data-p]:checked')];
+  const total = BASE + Math.max(0, n - HASTA) * EXTRA + (finde ? FINDE : 0) + extras.reduce((s, e) => s + +e.dataset.p, 0);
+  $('#invn').textContent = n;
+  $('#tot').textContent = bs(total);
+  $('#nota').textContent = f ? (finde ? 'Incluye recargo de fin de semana.' : 'Precio de entre semana.') : 'Elegí un día para afinar el precio.';
+  $('#inc').innerHTML = [...INCLUYE, ...extras.map(e => e.parentNode.textContent.replace(/\s*\(.*/, '').trim())].map(t => `<li>${t}</li>`).join('');
+  const dt = f ? new Date(f + 'T12:00').toLocaleDateString('es-BO', {weekday: 'long', day: 'numeric', month: 'long'}) : 'fecha a definir';
+  const msg = `Hola, quiero reservar en Los Troncos.\nEvento: ${document.querySelector('[name=tipo]:checked').value}\nFecha: ${dt}\nPersonas: ${n}\nCotización: ${bs(total)}\n(Mensaje de prueba de la muestra)`;
+  $('#pedir').onclick = () => open('https://wa.me/59170956114?text=' + encodeURIComponent(msg), '_blank');
+}
+document.querySelectorAll('input').forEach(i => i.addEventListener('input', cotizar));
+cotizar();
+// prueba rápida: 100 personas entre semana = 3500; 140 + fin de semana + DJ = 3500+800+500+800
+console.assert(BASE + 0 === 3500 && BASE + 40 * EXTRA + FINDE + 800 === 5600);
+</script>
+</body>
+</html>
