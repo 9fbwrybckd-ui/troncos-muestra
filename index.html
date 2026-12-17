@@ -6,103 +6,127 @@
 <meta name="robots" content="noindex">
 <title>Salón de Eventos Los Troncos · Santa Cruz</title>
 <style>
-:root{--v:#1b2f6b;--m:#c8262d;--p:#faf6ef;--t:#241a14;--w:#8a5a2b}
+:root{--noche:#0f1a3d;--rosa:#e8648a;--rojo:#b3202a;--luz:#ffd98a;--crema:#fbf6ee;--tinta:#1c1420}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--p);color:var(--t);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.aviso{margin:0;padding:10px 16px;background:var(--t);color:#fff;font-size:14px;text-align:center}
-.w{max-width:960px;margin:0 auto;padding:0 18px}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
-header b{font:700 20px Georgia,serif;color:var(--v)}
-header a{color:var(--v);font-weight:700;text-decoration:none;border-bottom:2px solid var(--m);padding:10px 0}
-.hero{background:linear-gradient(90deg,rgba(18,32,80,.94) 0%,rgba(18,32,80,.82) 55%,rgba(18,32,80,.55) 100%),url(img/salon.webp) center/cover;color:#fff;padding:56px 0 0;border-bottom:8px solid var(--m)}
-.zona{color:#ffd0d2;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
-h1{font:700 clamp(40px,10vw,80px)/1.02 Georgia,"Times New Roman",serif;margin:0 0 16px}
-.hero .w>div:first-child{padding-bottom:40px}
-.hero p.baj{font-size:19px;max-width:30em;margin:0 0 28px;opacity:.9}
-.btn{display:inline-block;min-height:52px;padding:14px 26px;border:0;border-radius:6px;background:var(--m);color:#fff;font:700 18px system-ui,sans-serif;text-decoration:none;cursor:pointer}
-section{padding:52px 0}
-h2{font:700 clamp(28px,6vw,40px)/1.1 Georgia,serif;color:var(--v);margin:0 0 20px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.grid div{border-top:3px solid var(--m);padding-top:10px}
-.grid b{display:block;font-size:18px}
-ol{margin:0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:n}
-ol li{counter-increment:n;padding-left:56px;position:relative}
-ol li::before{content:counter(n);position:absolute;left:0;top:-4px;font:700 38px Georgia,serif;color:var(--m)}
+body{margin:0;background:var(--crema);color:var(--tinta);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:0 20px}
+.aviso{margin:0;padding:10px 16px;background:var(--tinta);color:#fff;font-size:14px;text-align:center}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+
+/* alfombra roja que se desenrolla al bajar */
+#alf{position:fixed;left:0;top:0;width:6px;height:100%;background:linear-gradient(var(--rojo),#7d1219);transform-origin:top;transform:scaleY(var(--p,0));z-index:20}
+
+/* portada */
+.hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;color:#fff;background:linear-gradient(180deg,rgba(15,26,61,.55) 0%,rgba(15,26,61,.2) 35%,rgba(15,26,61,.92) 100%),url(img/salon.webp) 62% center/cover;overflow:hidden}
+.luces{position:absolute;inset:0 0 auto;height:44px;background:radial-gradient(circle,var(--luz) 0 3px,transparent 4px) 0 16px/36px 44px repeat-x;filter:drop-shadow(0 0 6px var(--luz));animation:titila 3s ease-in-out infinite alternate}
+@keyframes titila{to{opacity:.4}}
+.hero .w{position:relative;padding-top:120px;padding-bottom:48px;width:100%}
+.hero nav{position:absolute;top:56px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:0 auto;padding:0 20px}
+.hero nav b{font:italic 700 22px Georgia,serif}
+.hero nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid #fff;border-radius:99px;text-decoration:none;font-weight:700;font-size:15px}
+.zona{margin:0 0 10px;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--luz)}
+h1{font:700 clamp(46px,12vw,110px)/.95 Georgia,"Times New Roman",serif;margin:0 0 20px}
+h1 span{display:block;overflow:hidden;padding-bottom:.08em}
+h1 span i{display:block;font-style:normal;animation:sube 1s cubic-bezier(.2,.8,.2,1) both}
+h1 span:nth-child(2) i{animation-delay:.14s;font-style:italic;font-weight:400;color:#ffb3c7}
+@keyframes sube{from{transform:translateY(105%)}}
+.baj{font-size:19px;max-width:30em;margin:0 0 28px;color:#eef0ff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border:0;border-radius:99px;background:var(--rosa);color:#fff;font:700 18px system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#d9507a}
+
+/* secciones */
+section{padding:72px 0}
+h2{font:700 clamp(30px,6.5vw,52px)/1.05 Georgia,serif;margin:0 0 28px}
+h2 em{color:var(--rosa);font-weight:400}
+.kicker{display:block;font:700 13px system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--rojo);margin-bottom:8px}
+
+/* incluye: lista numerada grande */
+.inc{background:var(--noche);color:#fff}
+.inc h2{color:#fff}
+.inc ol{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:n}
+.inc li{counter-increment:n;display:flex;gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid rgba(255,255,255,.2);font:700 clamp(20px,4.5vw,30px)/1.2 Georgia,serif}
+.inc li::before{content:"0" counter(n);font:700 15px system-ui;color:var(--luz);min-width:28px}
+@media(min-width:760px){.inc ol{grid-template-columns:1fr 1fr;column-gap:48px}}
+
+/* galería */
 .gal{display:grid;gap:10px;grid-template-columns:1fr 1fr}
-.gal figure{margin:0;overflow:hidden;border-radius:4px;position:relative}
-.gal img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.gal figure:hover img{transform:scale(1.05)}
-.gal .gr{grid-column:1/-1;aspect-ratio:16/9}
+.gal figure{margin:0;position:relative;overflow:hidden;border-radius:6px}
+.gal img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.gal figure:hover img{transform:scale(1.06)}
+.gal .gr{grid-column:1/-1;aspect-ratio:16/10}
 .gal figure:not(.gr){aspect-ratio:1}
-.gal figcaption{position:absolute;left:0;bottom:0;background:var(--m);color:#fff;font-size:14px;padding:4px 10px}
+.gal figcaption{position:absolute;left:0;bottom:0;right:0;padding:28px 14px 10px;background:linear-gradient(transparent,rgba(15,26,61,.85));color:#fff;font-size:15px}
 @media(min-width:760px){.gal{grid-template-columns:2fr 1fr 1fr}.gal .gr{grid-column:auto;grid-row:span 2;aspect-ratio:auto}}
-.cot{background:#fff;border-top:1px solid #e3d8c6;border-bottom:1px solid #e3d8c6}
-.cot .w{max-width:640px}
-fieldset{border:0;padding:0;margin:0 0 24px}
+
+/* cotizador como invitación */
+.cot{background:linear-gradient(135deg,#f9d9e3,#fbf6ee 60%)}
+.ticket{max-width:640px;margin:0 auto;background:#fff;border-radius:14px;box-shadow:0 20px 50px -20px rgba(15,26,61,.35);padding:28px 22px 24px;position:relative;border-top:8px solid var(--rosa)}
+#sala{position:relative;height:300px;margin:0 -22px 20px;background:linear-gradient(#f3e7ea,#fff);touch-action:pan-y}
+#sala canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#sala small{position:absolute;left:22px;bottom:8px;background:rgba(255,255,255,.9);padding:4px 10px;border-radius:99px;font-size:14px}
+fieldset{border:0;padding:0;margin:0 0 22px}
 legend,label.t{display:block;font-weight:700;margin-bottom:8px}
 .op{display:flex;flex-wrap:wrap;gap:8px}
 .op input{position:absolute;opacity:0}
-.op span{display:block;padding:12px 16px;min-height:44px;border:2px solid var(--v);border-radius:6px;cursor:pointer}
-.op input:checked+span{background:var(--v);color:#fff}
-.op input:focus-visible+span,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--m);outline-offset:2px}
-input[type=date]{font:inherit;padding:12px;min-height:44px;border:2px solid var(--v);border-radius:6px;background:#fff;width:100%}
-input[type=range]{width:100%;accent-color:var(--v);height:44px}
-.n{font:700 40px Georgia,serif;color:var(--v)}
+.op span{display:block;padding:11px 18px;min-height:44px;border:2px solid var(--noche);border-radius:99px;cursor:pointer;transition:background .2s,color .2s}
+.op input:checked+span{background:var(--noche);color:#fff}
+.op input:focus-visible+span{outline:3px solid var(--rosa);outline-offset:2px}
+input[type=date]{font:inherit;padding:12px;min-height:48px;border:2px solid var(--noche);border-radius:10px;background:#fff;width:100%}
+input[type=range]{width:100%;accent-color:var(--rosa);height:44px}
+.n{font:700 42px Georgia,serif;color:var(--rojo);margin-left:6px}
 .ext{display:flex;gap:12px;align-items:center;min-height:44px}
-.ext input{width:22px;height:22px;accent-color:var(--v)}
-#res{background:var(--v);color:#fff;border-radius:8px;padding:24px 22px}
-#res h3{margin:0;font:400 15px sans-serif;opacity:.8;letter-spacing:.06em;text-transform:uppercase}
-#tot{font:700 clamp(44px,13vw,64px)/1.1 Georgia,serif;margin:4px 0 2px}
-#nota{margin:0 0 16px;opacity:.85;font-size:15px}
+.ext input{width:22px;height:22px;accent-color:var(--rosa)}
+#res{background:var(--noche);color:#fff;border-radius:12px;padding:22px 20px;margin-top:6px}
+#res h3{margin:0;font:700 13px system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--luz)}
+#tot{font:700 clamp(46px,14vw,68px)/1.1 Georgia,serif;margin:4px 0 2px}
+#nota{margin:0 0 14px;opacity:.85;font-size:15px}
 #res ul{margin:0 0 20px;padding-left:20px}
-#res button{width:100%}
-.hero{position:relative;overflow:hidden}
-.hero .w{position:relative;z-index:1}
-.hg{display:grid;gap:0;align-items:end}
-@media(min-width:760px){.hg{grid-template-columns:1.1fr .9fr}}
-#tronco{height:300px;touch-action:pan-y;cursor:grab;position:relative}
-#tronco canvas{position:absolute;inset:0;width:100%;height:100%}
-h1 span:nth-child(2) i{color:#ff7b80}
-.luces{position:absolute;inset:0 0 auto;height:40px;z-index:0;background:radial-gradient(circle,#ffffff 0 3px,transparent 4px) 0 14px/34px 40px repeat-x;animation:titila 3s ease-in-out infinite alternate}
-@keyframes titila{to{opacity:.45}}
-h1 span{display:block;overflow:hidden}
-h1 span i{display:block;font-style:normal;animation:sube .9s cubic-bezier(.2,.8,.2,1) both}
-h1 span:nth-child(2) i{animation-delay:.12s}
-h1 span:nth-child(3) i{animation-delay:.24s}
-@keyframes sube{from{transform:translateY(105%)}}
-.r{opacity:0;translate:0 24px;transition:opacity .7s,translate .7s cubic-bezier(.2,.8,.2,1)}
-.r.in{opacity:1;translate:0 0}
-.grid div{transition:transform .25s}
-.grid div:hover{transform:translateY(-4px)}
-#sala{position:relative;height:320px;margin:0 -18px 22px;background:linear-gradient(#e8dfcc,#f6f0e6);touch-action:pan-y}
-#sala canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#sala small{position:absolute;left:18px;bottom:10px;background:rgba(255,255,255,.85);padding:4px 10px;border-radius:4px;font-size:14px}
-@media (prefers-reduced-motion:reduce){.luces,h1 span i{animation:none}.r{opacity:1;translate:none;transition:none}}
-footer{background:var(--t);color:#e9dfcf;padding:40px 0;font-size:15px}
+#res .btn{width:100%}
+.pie{font-size:14px;color:#6a5a63;text-align:center;margin:16px 0 0}
+
+/* pasos */
+.pasos{list-style:none;margin:0;padding:0;display:grid;gap:26px;counter-reset:p}
+.pasos li{counter-increment:p;position:relative;padding-left:64px}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:-6px;width:46px;height:46px;border-radius:50%;background:var(--rojo);color:#fff;display:grid;place-items:center;font:700 22px Georgia,serif}
+.pasos b{display:block;font-size:19px}
+@media(min-width:760px){.pasos{grid-template-columns:repeat(3,1fr)}}
+
+footer{background:var(--tinta);color:#e9dfe6;padding:44px 0;font-size:15px}
+footer b{font:italic 700 26px Georgia,serif;color:#fff;display:block;margin-bottom:6px}
 footer a{color:#fff;display:inline-block;min-height:44px;line-height:44px}
-footer b{font:700 22px Georgia,serif;color:#fff;display:block;margin-bottom:6px}
+
+/* aparecer al bajar */
+.r{opacity:0;translate:0 26px;transition:opacity .8s,translate .8s cubic-bezier(.2,.8,.2,1)}
+.r.in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.luces,h1 span i{animation:none}.r{opacity:1;translate:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div id="alf" aria-hidden="true"></div>
 <p class="aviso">Muestra hecha por Brandwave. Precios y lo incluido son de ejemplo: los define el salón.</p>
-<div class="w"><header><b>Los Troncos</b><a href="#cotizar">Cotizar mi fecha</a></header></div>
 
-<div class="hero"><div class="luces"></div>
-<div class="w hg"><div>
+<header class="hero">
+<div class="luces"></div>
+<nav><b>Los Troncos</b><a href="#cotizar">Cotizar mi fecha</a></nav>
+<div class="w">
 <p class="zona">Km 9, doble vía a La Guardia</p>
-<h1><span><i>Salón de eventos</i></span><span><i>Los Troncos</i></span></h1>
+<h1><span><i>Tu fiesta,</i></span><span><i>a lo grande.</i></span></h1>
 <p class="baj">Matrimonios, cumpleaños, quince años, bautizos y reuniones sociales. Mirá cuánto sale tu fecha en un minuto, sin esperar que te respondan.</p>
 <a class="btn" href="#cotizar">Cotizar mi fecha</a>
-</div><div id="tronco" role="img" aria-label="Tronco de madera en 3D, giralo con el dedo"></div></div></div>
+</div>
+</header>
 
-<section><div class="w">
-<h2>Lo que incluye</h2>
-<div class="grid" id="inc0"></div>
+<section class="inc"><div class="w">
+<span class="kicker" style="color:var(--luz)">Todo listo para tu día</span>
+<h2>Lo que <em>incluye</em></h2>
+<ol id="inc0"></ol>
 </div></section>
 
 <section><div class="w">
-<h2>El salón</h2>
+<span class="kicker">Conocelo</span>
+<h2>El <em>salón</em></h2>
 <div class="gal">
 <figure class="gr"><img src="img/salon.webp" alt="Salón Los Troncos armado para una fiesta, con alfombra roja, cortinas rosadas y mesas decoradas"><figcaption>Armado para quince años</figcaption></figure>
 <figure><img src="img/sala2.webp" alt="Pista y mesas del salón con luces de colores"><figcaption>Pista de baile</figcaption></figure>
@@ -112,7 +136,9 @@ footer b{font:700 22px Georgia,serif;color:#fff;display:block;margin-bottom:6px}
 </div></section>
 
 <section class="cot" id="cotizar"><div class="w">
-<h2>Cotizá tu evento</h2>
+<div class="ticket">
+<span class="kicker">Tu invitación</span>
+<h2 style="margin-bottom:18px">Cotizá tu <em>evento</em></h2>
 <div id="sala" role="img" aria-label="Vista en 3D del salón con las mesas que necesitás"><small id="salaT"></small></div>
 <fieldset>
 <legend>¿Qué vas a celebrar?</legend>
@@ -128,7 +154,7 @@ footer b{font:700 22px Georgia,serif;color:#fff;display:block;margin-bottom:6px}
 <input type="date" id="fecha">
 </fieldset>
 <fieldset>
-<label class="t" for="inv">¿Cuántas personas? <span class="n" id="invn">100</span></label>
+<label class="t" for="inv">¿Cuántas personas?<span class="n" id="invn">100</span></label>
 <input type="range" id="inv" min="30" max="300" step="10" value="100">
 </fieldset>
 <fieldset>
@@ -143,15 +169,17 @@ footer b{font:700 22px Georgia,serif;color:#fff;display:block;margin-bottom:6px}
 <ul id="inc"></ul>
 <button class="btn" id="pedir">Reservar esta fecha por WhatsApp</button>
 </div>
-<p style="font-size:14px;color:#6c5d4c">La fecha queda sujeta a confirmación del salón.</p>
+<p class="pie">La fecha queda sujeta a confirmación del salón.</p>
+</div>
 </div></section>
 
 <section><div class="w">
-<h2>Cómo se reserva</h2>
-<ol>
-<li><b>Elegís fecha y cantidad de personas.</b><br>El precio aparece al momento.</li>
-<li><b>Tocás "Reservar por WhatsApp".</b><br>Nos llega tu consulta ya ordenada, con todos los datos.</li>
-<li><b>Te confirmamos la fecha.</b><br>Coordinamos la visita y el anticipo.</li>
+<span class="kicker">Es fácil</span>
+<h2>Cómo se <em>reserva</em></h2>
+<ol class="pasos">
+<li><b>Elegís fecha y personas</b>El precio aparece al momento.</li>
+<li><b>Tocás "Reservar"</b>Nos llega tu consulta ya ordenada, con todos los datos.</li>
+<li><b>Te confirmamos</b>Coordinamos la visita y el anticipo.</li>
 </ol>
 </div></section>
 
@@ -169,7 +197,7 @@ const INCLUYE = ['Salón y jardín por 6 horas', 'Mesas, sillas y mantelería', 
 const bs = n => 'Bs ' + n.toLocaleString('es-BO');
 const hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
 $('#fecha').min = hoy.toISOString().slice(0, 10);
-$('#inc0').innerHTML = INCLUYE.map(t => `<div><b>${t}</b></div>`).join('');
+$('#inc0').innerHTML = INCLUYE.map(t => `<li>${t}</li>`).join('');
 
 function cotizar() {
   const n = +$('#inv').value, f = $('#fecha').value;
@@ -188,9 +216,13 @@ function cotizar() {
 document.querySelectorAll('input').forEach(i => i.addEventListener('input', cotizar));
 cotizar();
 
+/* alfombra roja: se desenrolla según cuánto bajás */
+const alf = () => document.documentElement.style.setProperty('--p', Math.min(1, scrollY / (document.documentElement.scrollHeight - innerHeight || 1)));
+addEventListener('scroll', alf, {passive: true}); alf();
+
 /* aparecer al bajar */
-const ojo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), ojo.unobserve(e.target))), {threshold: .15});
-document.querySelectorAll('section h2, .grid div, ol li, #res, .gal figure').forEach(e => { e.classList.add('r'); ojo.observe(e); });
+const ojo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), ojo.unobserve(e.target))), {threshold: .12});
+document.querySelectorAll('section h2, .kicker, .inc li, .gal figure, .ticket, .pasos li').forEach(e => { e.classList.add('r'); ojo.observe(e); });
 
 /* sala en 3D: una mesa cada 10 personas; se carga después de la página */
 const MESAS = 30, POS = [];
@@ -226,15 +258,16 @@ async function cargarSala() {
   r.setPixelRatio(Math.min(devicePixelRatio, 1.5)); r.shadowMap.enabled = true; r.shadowMap.autoUpdate = false;
   host.prepend(r.domElement);
   const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, 1, .1, 100), g = new THREE.Group(); s.add(g);
-  s.add(new THREE.HemisphereLight(0xfff4e0, 0x6b8a62, .9));
+  s.add(new THREE.HemisphereLight(0xfff4e0, 0x8a7a88, .9));
   const sol = new THREE.DirectionalLight(0xffffff, .9); sol.position.set(6, 12, 5); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024);
   Object.assign(sol.shadow.camera, {left: -14, right: 14, top: 14, bottom: -14}); s.add(sol);
-  const piso = new THREE.Mesh(new THREE.CircleGeometry(11, 48), new THREE.MeshStandardMaterial({color: 0xe3d9c3})); piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; g.add(piso);
+  const piso = new THREE.Mesh(new THREE.CircleGeometry(11, 48), new THREE.MeshStandardMaterial({color: 0xf1e8ee})); piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; g.add(piso);
+  const alfombra = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 20), new THREE.MeshStandardMaterial({color: 0xb3202a})); alfombra.rotation.x = -Math.PI / 2; alfombra.position.y = .01; alfombra.receiveShadow = true; g.add(alfombra);
   const inst = (geo, color, max) => { const o = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({color, roughness: .8}), max); o.castShadow = true; o.receiveShadow = true; g.add(o); return o; };
-  const manteles = inst(new THREE.CylinderGeometry(.6, .6, .74, 20), 0xfbf7ef, MESAS);
-  const sillas = inst(new THREE.BoxGeometry(.3, .5, .3), 0x8a5a2b, MESAS * 10);
-  const flores = inst(new THREE.SphereGeometry(.16, 10, 8), 0xc8262d, MESAS);
-  const dj = new THREE.Mesh(new THREE.BoxGeometry(3.2, .5, 1.4), new THREE.MeshStandardMaterial({color: 0x1b2f6b})); dj.position.set(0, .25, -8.2); dj.castShadow = true; g.add(dj);
+  const manteles = inst(new THREE.CylinderGeometry(.6, .6, .74, 20), 0xe8648a, MESAS);
+  const sillas = inst(new THREE.BoxGeometry(.3, .5, .3), 0xfbf6ee, MESAS * 10);
+  const flores = inst(new THREE.SphereGeometry(.16, 10, 8), 0xffd98a, MESAS);
+  const dj = new THREE.Mesh(new THREE.BoxGeometry(3.2, .5, 1.4), new THREE.MeshStandardMaterial({color: 0x0f1a3d})); dj.position.set(0, .25, -8.2); dj.castShadow = true; g.add(dj);
   const luz = new THREE.PointLight(0xffb347, 0, 14); luz.position.set(0, 2.2, -7); g.add(luz);
   sala = {r, cam, manteles, sillas, flores, dj, luz};
   let vis = true, arr = false, rot = -.4, vel = 0, x0 = 0;
@@ -245,29 +278,8 @@ async function cargarSala() {
   host.addEventListener('pointermove', e => { if (arr) { vel = (e.clientX - x0) * .006; x0 = e.clientX; rot += vel; } });
   host.addEventListener('pointerup', () => arr = false);
   const calma = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  pintarSala(); cargarTronco();
+  pintarSala();
   (function bucle() { requestAnimationFrame(bucle); if (!vis) return; if (!arr) { vel *= .95; rot += vel + (calma ? 0 : .002); } g.rotation.y = rot; r.render(s, cam); })();
-}
-function cargarTronco() {
-  const host = $('#tronco'), r = new THREE.WebGLRenderer({antialias: true, alpha: true});
-  r.setPixelRatio(Math.min(devicePixelRatio, 1.5)); host.append(r.domElement);
-  const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, .1, 50); cam.position.set(0, 1.2, 6); cam.lookAt(0, 0, 0);
-  s.add(new THREE.HemisphereLight(0xffffff, 0x5a3a1c, .55)); const sol = new THREE.DirectionalLight(0xfff1dc, .85); sol.position.set(3, 4, 5); s.add(sol);
-  const tex = (f, w = 512, h = 512) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
-  const corteza = tex((x, w, h) => { x.fillStyle = '#6b4423'; x.fillRect(0, 0, w, h); for (let i = 0; i < 70; i++) { x.fillStyle = `rgba(${30 + i % 40},${18 + i % 20},8,.55)`; x.fillRect(Math.random() * w, 0, 3 + Math.random() * 9, h); } });
-  const aros = tex((x, w, h) => { for (let r = 256; r > 0; r -= 9) { x.fillStyle = r % 18 ? '#c58f55' : '#9d6a35'; x.beginPath(); x.arc(256, 256, r, 0, 7); x.fill(); } x.fillStyle = '#8a5a2b'; x.beginPath(); x.arc(256, 256, 8, 0, 7); x.fill(); });
-  const tr = new THREE.Mesh(new THREE.CylinderGeometry(1, 1.04, 2.6, 40), [new THREE.MeshStandardMaterial({map: corteza, roughness: .95}), new THREE.MeshStandardMaterial({map: aros}), new THREE.MeshStandardMaterial({map: aros})]);
-  const g = new THREE.Group(); tr.rotation.z = Math.PI / 2; g.add(tr);
-  const cinta = new THREE.Mesh(new THREE.TorusGeometry(1.06, .07, 8, 40), new THREE.MeshStandardMaterial({color: 0xc8262d})); cinta.rotation.y = Math.PI / 2; cinta.position.x = -.5; g.add(cinta);
-  const azul = cinta.clone(); azul.material = new THREE.MeshStandardMaterial({color: 0x1b2f6b}); azul.position.x = .5; g.add(azul);
-  g.rotation.set(.35, -.6, .1); s.add(g);
-  let vis = true, arr = false, x0 = 0, vel = 0; new IntersectionObserver(e => vis = e[0].isIntersecting).observe(host);
-  const medir = () => { r.setSize(host.clientWidth, host.clientHeight, false); cam.aspect = host.clientWidth / host.clientHeight; cam.updateProjectionMatrix(); }; medir(); addEventListener('resize', medir);
-  host.addEventListener('pointerdown', e => { arr = true; x0 = e.clientX; host.setPointerCapture(e.pointerId); });
-  host.addEventListener('pointermove', e => { if (arr) { vel = (e.clientX - x0) * .01; x0 = e.clientX; g.rotation.y += vel; } });
-  host.addEventListener('pointerup', () => arr = false);
-  const calma = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  (function bucle(t) { requestAnimationFrame(bucle); if (!vis) return; if (!arr) { vel *= .95; g.rotation.y += vel + (calma ? 0 : .006); } g.position.y = calma ? 0 : Math.sin(t / 800) * .08; r.render(s, cam); })(0);
 }
 document.querySelectorAll('input').forEach(i => i.addEventListener('input', pintarSala));
 addEventListener('load', cargarSala);
