@@ -4,80 +4,150 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Salón Los Troncos · Cotizá tu evento</title>
+<title>Salón de Eventos Los Troncos · Santa Cruz</title>
 <style>
 :root{--v:#1f3a2b;--m:#b5793f;--p:#f6f0e6;--t:#2a2118}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--p);color:var(--t);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 .aviso{margin:0;padding:10px 16px;background:var(--t);color:#fff;font-size:14px;text-align:center}
-main{max-width:640px;margin:0 auto;padding:28px 18px 60px}
-.zona{color:var(--m);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
-h1{font:700 clamp(34px,9vw,52px)/1.05 Georgia,"Times New Roman",serif;color:var(--v);margin:0 0 10px}
-.baj{margin:0 0 28px;color:#5b4d3e}
+.w{max-width:960px;margin:0 auto;padding:0 18px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+header b{font:700 20px Georgia,serif;color:var(--v)}
+header a{color:var(--v);font-weight:700;text-decoration:none;border-bottom:2px solid var(--m);padding:10px 0}
+.hero{background:var(--v);color:#fff;padding:56px 0 64px}
+.zona{color:#e2b37c;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+h1{font:700 clamp(40px,10vw,76px)/1.02 Georgia,"Times New Roman",serif;margin:0 0 16px;max-width:12em}
+.hero p.baj{font-size:19px;max-width:30em;margin:0 0 28px;opacity:.9}
+.btn{display:inline-block;min-height:52px;padding:14px 26px;border:0;border-radius:6px;background:var(--m);color:#fff;font:700 18px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+section{padding:52px 0}
+h2{font:700 clamp(28px,6vw,40px)/1.1 Georgia,serif;color:var(--v);margin:0 0 20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.grid div{border-top:3px solid var(--m);padding-top:10px}
+.grid b{display:block;font-size:18px}
+ol{margin:0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:n}
+ol li{counter-increment:n;padding-left:56px;position:relative}
+ol li::before{content:counter(n);position:absolute;left:0;top:-4px;font:700 38px Georgia,serif;color:var(--m)}
+.cot{background:#fff;border-top:1px solid #e3d8c6;border-bottom:1px solid #e3d8c6}
+.cot .w{max-width:640px}
 fieldset{border:0;padding:0;margin:0 0 24px}
 legend,label.t{display:block;font-weight:700;margin-bottom:8px}
 .op{display:flex;flex-wrap:wrap;gap:8px}
 .op input{position:absolute;opacity:0}
 .op span{display:block;padding:12px 16px;min-height:44px;border:2px solid var(--v);border-radius:6px;cursor:pointer}
 .op input:checked+span{background:var(--v);color:#fff}
-.op input:focus-visible+span,input[type=date]:focus-visible,input[type=range]:focus-visible,button:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.op input:focus-visible+span,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--m);outline-offset:2px}
 input[type=date]{font:inherit;padding:12px;min-height:44px;border:2px solid var(--v);border-radius:6px;background:#fff;width:100%}
 input[type=range]{width:100%;accent-color:var(--v);height:44px}
 .n{font:700 40px Georgia,serif;color:var(--v)}
 .ext{display:flex;gap:12px;align-items:center;min-height:44px}
 .ext input{width:22px;height:22px;accent-color:var(--v)}
-#res{background:var(--v);color:#fff;border-radius:8px;padding:24px 22px;margin-top:8px}
-#res h2{margin:0;font:400 15px sans-serif;opacity:.8;letter-spacing:.06em;text-transform:uppercase}
+#res{background:var(--v);color:#fff;border-radius:8px;padding:24px 22px}
+#res h3{margin:0;font:400 15px sans-serif;opacity:.8;letter-spacing:.06em;text-transform:uppercase}
 #tot{font:700 clamp(44px,13vw,64px)/1.1 Georgia,serif;margin:4px 0 2px}
 #nota{margin:0 0 16px;opacity:.85;font-size:15px}
 #res ul{margin:0 0 20px;padding-left:20px}
-#res li{margin:3px 0}
-button{width:100%;min-height:52px;border:0;border-radius:6px;background:var(--m);color:#fff;font:700 18px inherit;cursor:pointer}
-.pie{margin-top:24px;font-size:14px;color:#6c5d4c}
+#res button{width:100%}
+.hero{position:relative;overflow:hidden}
+.hero .w{position:relative;z-index:1}
+.arboles{position:absolute;right:-30px;bottom:0;height:100%;width:min(60%,520px);opacity:.55;z-index:0}
+.arboles g{transform-box:fill-box;transform-origin:50% 100%;animation:mece 6s ease-in-out infinite alternate}
+.arboles g:nth-child(2){animation-duration:8s;animation-delay:-2s}
+.arboles g:nth-child(3){animation-duration:7s;animation-delay:-4s}
+@keyframes mece{to{transform:rotate(2.2deg)}}
+.luces{position:absolute;inset:0 0 auto;height:40px;z-index:0;background:radial-gradient(circle,#ffd98a 0 3px,transparent 4px) 0 14px/34px 40px repeat-x;animation:titila 3s ease-in-out infinite alternate}
+@keyframes titila{to{opacity:.45}}
+h1 span{display:block;overflow:hidden}
+h1 span i{display:block;font-style:normal;animation:sube .9s cubic-bezier(.2,.8,.2,1) both}
+h1 span:nth-child(2) i{animation-delay:.12s}
+h1 span:nth-child(3) i{animation-delay:.24s}
+@keyframes sube{from{transform:translateY(105%)}}
+.r{opacity:0;translate:0 24px;transition:opacity .7s,translate .7s cubic-bezier(.2,.8,.2,1)}
+.r.in{opacity:1;translate:0 0}
+.grid div{transition:transform .25s}
+.grid div:hover{transform:translateY(-4px)}
+#sala{position:relative;height:320px;margin:0 -18px 22px;background:linear-gradient(#e8dfcc,#f6f0e6);touch-action:pan-y}
+#sala canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#sala small{position:absolute;left:18px;bottom:10px;background:rgba(255,255,255,.85);padding:4px 10px;border-radius:4px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.arboles g,.luces,h1 span i{animation:none}.r{opacity:1;translate:none;transition:none}}
+footer{background:var(--t);color:#e9dfcf;padding:40px 0;font-size:15px}
+footer a{color:#fff}
+footer b{font:700 22px Georgia,serif;color:#fff;display:block;margin-bottom:6px}
 </style>
 </head>
 <body>
-<p class="aviso">Muestra hecha por Brandwave. Los precios y lo incluido son de ejemplo: los define el salón.</p>
-<main>
-<p class="zona">Km 9, doble vía a La Guardia</p>
-<h1>Salón de Eventos Los Troncos</h1>
-<p class="baj">Elegí la fecha y cuántas personas son. Te mostramos al instante el precio y lo que incluye.</p>
+<p class="aviso">Muestra hecha por Brandwave. Precios y lo incluido son de ejemplo: los define el salón.</p>
+<div class="w"><header><b>Los Troncos</b><a href="#cotizar">Cotizar mi fecha</a></header></div>
 
+<div class="hero"><div class="luces"></div>
+<svg class="arboles" viewBox="0 0 400 420" aria-hidden="true" preserveAspectRatio="xMaxYMax meet">
+<g><rect x="60" y="150" width="22" height="270" rx="9" fill="#12261b"/><ellipse cx="71" cy="130" rx="68" ry="92" fill="#2f5a40"/><ellipse cx="40" cy="170" rx="44" ry="58" fill="#3f7152"/></g>
+<g><rect x="190" y="90" width="28" height="330" rx="11" fill="#0e1f16"/><ellipse cx="204" cy="86" rx="84" ry="108" fill="#285038"/><ellipse cx="240" cy="140" rx="52" ry="62" fill="#3a684b"/></g>
+<g><rect x="320" y="190" width="20" height="230" rx="8" fill="#12261b"/><ellipse cx="330" cy="170" rx="58" ry="78" fill="#2f5a40"/></g>
+</svg>
+<div class="w">
+<p class="zona">Km 9, doble vía a La Guardia</p>
+<h1><span><i>Tu fiesta,</i></span><span><i>entre árboles</i></span><span><i>y sin apuros.</i></span></h1>
+<p class="baj">Salón de eventos para cumpleaños, bodas, quince años y reuniones de empresa. Mirá cuánto sale tu fecha en un minuto, sin esperar que te respondan.</p>
+<a class="btn" href="#cotizar">Cotizar mi fecha</a>
+</div></div>
+
+<section><div class="w">
+<h2>Lo que incluye</h2>
+<div class="grid" id="inc0"></div>
+</div></section>
+
+<section class="cot" id="cotizar"><div class="w">
+<h2>Cotizá tu evento</h2>
+<div id="sala" role="img" aria-label="Vista en 3D del salón con las mesas que necesitás"><small id="salaT"></small></div>
 <fieldset>
 <legend>¿Qué vas a celebrar?</legend>
-<div class="op" id="tipo">
+<div class="op">
 <label><input type="radio" name="tipo" value="Cumpleaños" checked><span>Cumpleaños</span></label>
 <label><input type="radio" name="tipo" value="Boda"><span>Boda</span></label>
 <label><input type="radio" name="tipo" value="Quince años"><span>Quince años</span></label>
 <label><input type="radio" name="tipo" value="Empresa"><span>Evento de empresa</span></label>
 </div>
 </fieldset>
-
 <fieldset>
 <label class="t" for="fecha">¿Qué día?</label>
 <input type="date" id="fecha">
 </fieldset>
-
 <fieldset>
 <label class="t" for="inv">¿Cuántas personas? <span class="n" id="invn">100</span></label>
 <input type="range" id="inv" min="30" max="300" step="10" value="100">
 </fieldset>
-
 <fieldset>
 <legend>Extras</legend>
 <label class="ext"><input type="checkbox" id="dj" data-p="800"> Sonido y DJ (+ Bs 800)</label>
 <label class="ext"><input type="checkbox" id="dec" data-p="600"> Decoración de mesas (+ Bs 600)</label>
 </fieldset>
-
-<section id="res" aria-live="polite">
-<h2>Tu cotización</h2>
+<div id="res" aria-live="polite">
+<h3>Tu cotización</h3>
 <div id="tot"></div>
 <p id="nota"></p>
 <ul id="inc"></ul>
-<button id="pedir">Reservar esta fecha por WhatsApp</button>
-</section>
-<p class="pie">La fecha queda sujeta a confirmación del salón. Esta página es una muestra de cómo recibiría las consultas de sus clientes.</p>
-</main>
+<button class="btn" id="pedir">Reservar esta fecha por WhatsApp</button>
+</div>
+<p style="font-size:14px;color:#6c5d4c">La fecha queda sujeta a confirmación del salón.</p>
+</div></section>
+
+<section><div class="w">
+<h2>Cómo se reserva</h2>
+<ol>
+<li><b>Elegís fecha y cantidad de personas.</b><br>El precio aparece al momento.</li>
+<li><b>Tocás "Reservar por WhatsApp".</b><br>Nos llega tu consulta ya ordenada, con todos los datos.</li>
+<li><b>Te confirmamos la fecha.</b><br>Coordinamos la visita y el anticipo.</li>
+</ol>
+</div></section>
+
+<footer><div class="w">
+<b>Salón de Eventos Los Troncos</b>
+Km 9, doble vía a La Guardia, Santa Cruz de la Sierra<br>
+WhatsApp: <a href="https://wa.me/59170956114">70956114</a><br><br>
+<small>Página de muestra hecha por Brandwave para mostrar cómo recibirían las consultas. No es la página oficial del salón.</small>
+</div></footer>
+
 <script>
 const $ = s => document.querySelector(s);
 const BASE = 3500, HASTA = 100, EXTRA = 20, FINDE = 500;
@@ -85,6 +155,7 @@ const INCLUYE = ['Salón y jardín por 6 horas', 'Mesas, sillas y mantelería', 
 const bs = n => 'Bs ' + n.toLocaleString('es-BO');
 const hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
 $('#fecha').min = hoy.toISOString().slice(0, 10);
+$('#inc0').innerHTML = INCLUYE.map(t => `<div><b>${t}</b></div>`).join('');
 
 function cotizar() {
   const n = +$('#inv').value, f = $('#fecha').value;
@@ -102,8 +173,69 @@ function cotizar() {
 }
 document.querySelectorAll('input').forEach(i => i.addEventListener('input', cotizar));
 cotizar();
-// prueba rápida: 100 personas entre semana = 3500; 140 + fin de semana + DJ = 3500+800+500+800
-console.assert(BASE + 0 === 3500 && BASE + 40 * EXTRA + FINDE + 800 === 5600);
+
+/* aparecer al bajar */
+const ojo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), ojo.unobserve(e.target))), {threshold: .15});
+document.querySelectorAll('section h2, .grid div, ol li, #res').forEach(e => { e.classList.add('r'); ojo.observe(e); });
+
+/* sala en 3D: una mesa cada 10 personas; se carga después de la página */
+const MESAS = 30, POS = [];
+for (let i = -3; i <= 3; i++) for (let j = -2; j <= 2; j++) POS.push([i * 2.3, j * 2.3]);
+POS.sort((a, b) => Math.hypot(...a) - Math.hypot(...b)); POS.length = MESAS;
+let sala = null;
+function pintarSala() {
+  if (!sala) return;
+  const n = +$('#inv').value, mesas = Math.ceil(n / 10), dj = $('#dj').checked, dec = $('#dec').checked, M = new THREE.Matrix4();
+  $('#salaT').textContent = mesas + ' mesas de 10 personas';
+  sala.manteles.count = mesas; sala.sillas.count = mesas * 10; sala.flores.count = dec ? mesas : 0;
+  for (let m = 0; m < mesas; m++) {
+    const [x, z] = POS[m];
+    sala.manteles.setMatrixAt(m, M.makeTranslation(x, .37, z));
+    sala.flores.setMatrixAt(m, M.makeTranslation(x, .85, z));
+    for (let k = 0; k < 10; k++) {
+      const a = k / 10 * Math.PI * 2;
+      sala.sillas.setMatrixAt(m * 10 + k, M.makeRotationY(-a).setPosition(x + Math.cos(a) * .82, .25, z + Math.sin(a) * .82));
+    }
+  }
+  [sala.manteles, sala.sillas, sala.flores].forEach(o => o.instanceMatrix.needsUpdate = true);
+  sala.dj.visible = dj; sala.luz.intensity = dj ? 1.2 : 0;
+  const r = 5 + Math.sqrt(mesas) * 2.6;
+  sala.cam.position.set(0, r * .75, r); sala.cam.lookAt(0, 0, 0);
+  sala.r.shadowMap.needsUpdate = true;
+}
+async function cargarSala() {
+  const cv = document.createElement('canvas');
+  if (!(cv.getContext('webgl2') || cv.getContext('webgl'))) return;
+  await new Promise((ok, mal) => { const s = document.createElement('script'); s.src = 'lib/three.min.js'; s.onload = ok; s.onerror = mal; document.head.append(s); }).catch(() => 0);
+  if (!window.THREE) return;
+  const host = $('#sala'), r = new THREE.WebGLRenderer({antialias: true, alpha: true});
+  r.setPixelRatio(Math.min(devicePixelRatio, 1.5)); r.shadowMap.enabled = true; r.shadowMap.autoUpdate = false;
+  host.prepend(r.domElement);
+  const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, 1, .1, 100), g = new THREE.Group(); s.add(g);
+  s.add(new THREE.HemisphereLight(0xfff4e0, 0x6b8a62, .9));
+  const sol = new THREE.DirectionalLight(0xffffff, .9); sol.position.set(6, 12, 5); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024);
+  Object.assign(sol.shadow.camera, {left: -14, right: 14, top: 14, bottom: -14}); s.add(sol);
+  const piso = new THREE.Mesh(new THREE.CircleGeometry(11, 48), new THREE.MeshStandardMaterial({color: 0xd9cfb6})); piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; g.add(piso);
+  const inst = (geo, color, max) => { const o = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({color, roughness: .8}), max); o.castShadow = true; o.receiveShadow = true; g.add(o); return o; };
+  const manteles = inst(new THREE.CylinderGeometry(.6, .6, .74, 20), 0xfbf7ef, MESAS);
+  const sillas = inst(new THREE.BoxGeometry(.3, .5, .3), 0x8a5a2b, MESAS * 10);
+  const flores = inst(new THREE.SphereGeometry(.16, 10, 8), 0xd9577a, MESAS);
+  const dj = new THREE.Mesh(new THREE.BoxGeometry(3.2, .5, 1.4), new THREE.MeshStandardMaterial({color: 0x2a2118})); dj.position.set(0, .25, -8.2); dj.castShadow = true; g.add(dj);
+  const luz = new THREE.PointLight(0xffb347, 0, 14); luz.position.set(0, 2.2, -7); g.add(luz);
+  sala = {r, cam, manteles, sillas, flores, dj, luz};
+  let vis = true, arr = false, rot = -.4, vel = 0, x0 = 0;
+  new IntersectionObserver(e => vis = e[0].isIntersecting).observe(host);
+  const medir = () => { const w = host.clientWidth, h = host.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  medir(); addEventListener('resize', medir);
+  host.addEventListener('pointerdown', e => { arr = true; x0 = e.clientX; host.setPointerCapture(e.pointerId); });
+  host.addEventListener('pointermove', e => { if (arr) { vel = (e.clientX - x0) * .006; x0 = e.clientX; rot += vel; } });
+  host.addEventListener('pointerup', () => arr = false);
+  const calma = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  pintarSala();
+  (function bucle() { requestAnimationFrame(bucle); if (!vis) return; if (!arr) { vel *= .95; rot += vel + (calma ? 0 : .002); } g.rotation.y = rot; r.render(s, cam); })();
+}
+document.querySelectorAll('input').forEach(i => i.addEventListener('input', pintarSala));
+addEventListener('load', cargarSala);
 </script>
 </body>
 </html>
