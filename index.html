@@ -80,7 +80,7 @@ h2 em{color:var(--rosa);font-weight:400}
 .tk-h h2{margin:0 0 6px;color:#fff}
 .tk-h h2 em{color:#ffd0d3}
 .tk-h p{margin:0;opacity:.9}
-#sala{position:relative;height:300px;margin:0 -22px 20px;background:linear-gradient(#f3e7ea,#fff);touch-action:pan-y}
+#sala{position:relative;height:340px;margin:0 -22px 20px;background:linear-gradient(#f3e7ea,#fff);touch-action:pan-y}
 #sala canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #sala small{position:absolute;left:22px;bottom:8px;background:rgba(255,255,255,.9);padding:4px 10px;border-radius:99px;font-size:14px}
 fieldset{border:0;padding:0;margin:0 0 22px}
@@ -274,29 +274,34 @@ addEventListener('scroll', alf, {passive: true}); alf();
 const ojo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), ojo.unobserve(e.target))), {threshold: .12});
 document.querySelectorAll('section h2, .kicker, .inc li, .gal figure, .ticket, .pasos li').forEach(e => { e.classList.add('r'); ojo.observe(e); });
 
-/* sala en 3D: una mesa cada 10 personas; se carga después de la página */
+/* sala en 3D: salón armado con una mesa cada 10 personas; se carga después de la página */
 const MESAS = 30, POS = [];
-for (let i = -3; i <= 3; i++) for (let j = -2; j <= 2; j++) POS.push([i * 2.3, j * 2.3]);
-POS.sort((a, b) => Math.hypot(...a) - Math.hypot(...b)); POS.length = MESAS;
+for (let r = 0; r < 8; r++) for (const x of [-5.7, -2.9, 2.9, 5.7]) POS.push([x, -4 + r * 2.2]);
+POS.length = MESAS;
 let sala = null;
 function pintarSala() {
   if (!sala) return;
   const n = +$('#inv').value, mesas = Math.ceil(n / 10), dj = $('#dj').checked, dec = $('#dec').checked, M = new THREE.Matrix4();
-  $('#salaT').textContent = mesas + ' mesas de 10 personas · arrastrá para girar';
-  sala.manteles.count = mesas; sala.sillas.count = mesas * 10; sala.flores.count = dec ? mesas : 0;
+  $('#salaT').textContent = mesas + ' mesas de 10 personas · arrastrá para mirar';
+  [sala.manteles, sala.tapas].forEach(o => o.count = mesas);
+  [sala.asientos, sala.respaldos, sala.moños].forEach(o => o.count = mesas * 10);
+  sala.flores.count = dec ? mesas : 0;
   for (let m = 0; m < mesas; m++) {
     const [x, z] = POS[m];
-    sala.manteles.setMatrixAt(m, M.makeTranslation(x, .37, z));
-    sala.flores.setMatrixAt(m, M.makeTranslation(x, .85, z));
+    sala.manteles.setMatrixAt(m, M.makeTranslation(x, .4, z));
+    sala.tapas.setMatrixAt(m, M.makeTranslation(x, .81, z));
+    sala.flores.setMatrixAt(m, M.makeTranslation(x, 1, z));
     for (let k = 0; k < 10; k++) {
-      const a = k / 10 * Math.PI * 2;
-      sala.sillas.setMatrixAt(m * 10 + k, M.makeRotationY(-a).setPosition(x + Math.cos(a) * .82, .25, z + Math.sin(a) * .82));
+      const a = k / 10 * Math.PI * 2 + (m % 2) * .3, c = Math.cos(a), s = Math.sin(a), f = Math.PI / 2 - a, i = m * 10 + k;
+      sala.asientos.setMatrixAt(i, M.makeRotationY(f).setPosition(x + c * .9, .24, z + s * .9));
+      sala.respaldos.setMatrixAt(i, M.makeRotationY(f).setPosition(x + c * 1.05, .52, z + s * 1.05));
+      sala.moños.setMatrixAt(i, M.makeRotationY(f).setPosition(x + c * 1.1, .5, z + s * 1.1));
     }
   }
-  [sala.manteles, sala.sillas, sala.flores].forEach(o => o.instanceMatrix.needsUpdate = true);
-  sala.dj.visible = dj; sala.luz.intensity = dj ? 1.2 : 0;
-  const r = (5 + Math.sqrt(mesas) * 2.6) * Math.max(1, 1.2 / sala.cam.aspect);
-  sala.cam.position.set(0, r * .75, r); sala.cam.lookAt(0, 0, 0);
+  [sala.manteles, sala.tapas, sala.flores, sala.asientos, sala.respaldos, sala.moños].forEach(o => o.instanceMatrix.needsUpdate = true);
+  sala.dj.visible = dj; sala.luz.intensity = dj ? 1.4 : 0;
+  const d = Math.max(1, 1 / sala.cam.aspect);
+  sala.cam.position.set(0, 10 * d, 17 * d); sala.cam.lookAt(0, 0, 0);
   sala.r.shadowMap.needsUpdate = true;
 }
 async function cargarSala() {
@@ -307,29 +312,54 @@ async function cargarSala() {
   const host = $('#sala'), r = new THREE.WebGLRenderer({antialias: true, alpha: true});
   r.setPixelRatio(Math.min(devicePixelRatio, 1.5)); r.shadowMap.enabled = true; r.shadowMap.autoUpdate = false;
   host.prepend(r.domElement);
-  const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, 1, .1, 100), g = new THREE.Group(); s.add(g);
-  s.add(new THREE.HemisphereLight(0xfff4e0, 0x8a7a88, .9));
-  const sol = new THREE.DirectionalLight(0xffffff, .9); sol.position.set(6, 12, 5); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024);
-  Object.assign(sol.shadow.camera, {left: -14, right: 14, top: 14, bottom: -14}); s.add(sol);
-  const piso = new THREE.Mesh(new THREE.CircleGeometry(11, 48), new THREE.MeshStandardMaterial({color: 0xf1e8ee})); piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; g.add(piso);
-  const alfombra = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 20), new THREE.MeshStandardMaterial({color: 0xc8262d})); alfombra.rotation.x = -Math.PI / 2; alfombra.position.y = .01; alfombra.receiveShadow = true; g.add(alfombra);
-  const inst = (geo, color, max) => { const o = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({color, roughness: .8}), max); o.castShadow = true; o.receiveShadow = true; g.add(o); return o; };
-  const manteles = inst(new THREE.CylinderGeometry(.6, .6, .74, 20), 0xc8262d, MESAS);
-  const sillas = inst(new THREE.BoxGeometry(.3, .5, .3), 0xfbf6ee, MESAS * 10);
-  const flores = inst(new THREE.SphereGeometry(.16, 10, 8), 0xffd98a, MESAS);
-  const dj = new THREE.Mesh(new THREE.BoxGeometry(3.2, .5, 1.4), new THREE.MeshStandardMaterial({color: 0x22398a})); dj.position.set(0, .25, -8.2); dj.castShadow = true; g.add(dj);
-  const luz = new THREE.PointLight(0xffb347, 0, 14); luz.position.set(0, 2.2, -7); g.add(luz);
-  sala = {r, cam, manteles, sillas, flores, dj, luz};
-  let vis = true, arr = false, rot = -.4, vel = 0, x0 = 0;
+  const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 120), g = new THREE.Group(); s.add(g);
+  s.background = new THREE.Color(0xe9edf8);
+  s.add(new THREE.HemisphereLight(0xffffff, 0x9aa3c0, .85));
+  const sol = new THREE.DirectionalLight(0xffffff, .8); sol.position.set(8, 18, 12); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024);
+  Object.assign(sol.shadow.camera, {left: -18, right: 18, top: 18, bottom: -18}); s.add(sol);
+  const mat = (color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({color, roughness: .85}, o));
+  const caja = (w, h2, d, color, x, y, z, sombra) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h2, d), mat(color)); m.position.set(x, y, z); m.receiveShadow = true; m.castShadow = !!sombra; g.add(m); return m; };
+  // piso de baldosas
+  const tc = document.createElement('canvas'); tc.width = tc.height = 64; const t2 = tc.getContext('2d');
+  t2.fillStyle = '#f4f2f0'; t2.fillRect(0, 0, 64, 64); t2.strokeStyle = '#d6d2d0'; t2.lineWidth = 2; t2.strokeRect(0, 0, 64, 64);
+  const tx = new THREE.CanvasTexture(tc); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(8, 13);
+  const piso = new THREE.Mesh(new THREE.PlaneGeometry(16, 28), new THREE.MeshStandardMaterial({map: tx, roughness: .5})); piso.rotation.x = -Math.PI / 2; piso.position.set(0, 0, 2); piso.receiveShadow = true; g.add(piso);
+  // paredes: fondo azul, laterales blancas con cortinas rojas
+  caja(16, 6, .4, 0x22398a, 0, 3, -12, false);
+  [-8, 8].forEach(x => { caja(.4, 6, 28, 0xf4f2f0, x, 3, 2, false); for (let z = -10; z <= 14; z += 4) caja(.5, 5.4, 1, 0xc8262d, x * .985, 2.7, z, false); });
+  // alfombra roja y escenario
+  const alf = caja(1.6, .04, 24, 0xc8262d, 0, .03, 1, false);
+  caja(7, .5, 3.2, 0x22398a, 0, .25, -10.2, true); caja(7, .1, .1, 0xc8262d, 0, .52, -8.6, false);
+  // luces colgantes
+  const foco = new THREE.InstancedMesh(new THREE.SphereGeometry(.09, 8, 6), new THREE.MeshBasicMaterial({color: 0xffd98a}), 52);
+  const M2 = new THREE.Matrix4(); let q = 0;
+  for (let i = 0; i < 26; i++) { const x = -8 + i * .64; foco.setMatrixAt(q++, M2.makeTranslation(x, 4.6 + Math.sin(i * Math.PI / 2) * .15, -11.7)); foco.setMatrixAt(q++, M2.makeTranslation(x, 4.8 + Math.cos(i) * .12, 6)); }
+  g.add(foco);
+  // mesas y sillas (instanciadas)
+  const inst = (geo, color, max, sombra = true) => { const o = new THREE.InstancedMesh(geo, mat(color), max); o.castShadow = sombra; o.receiveShadow = true; g.add(o); return o; };
+  const manteles = inst(new THREE.CylinderGeometry(.62, .7, .8, 24), 0xffffff, MESAS);
+  const tapas = inst(new THREE.CylinderGeometry(.5, .5, .03, 24), 0xc8262d, MESAS, false);
+  const flores = inst(new THREE.SphereGeometry(.2, 10, 8), 0xffd98a, MESAS);
+  const asientos = inst(new THREE.BoxGeometry(.4, .06, .4), 0xffffff, MESAS * 10);
+  const respaldos = inst(new THREE.BoxGeometry(.4, .5, .05), 0xffffff, MESAS * 10);
+  const moños = inst(new THREE.BoxGeometry(.2, .16, .06), 0xc8262d, MESAS * 10, false);
+  // cabina de DJ: parlantes y mesa, sobre el escenario
+  const dj = new THREE.Group(); dj.position.set(0, .5, -10.2);
+  const pieza = (w, h2, d, c, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h2, d), mat(c)); m.position.set(x, y, z); m.castShadow = true; dj.add(m); };
+  pieza(1.1, 2, 1, 0x1c1420, -2.6, 1, 0); pieza(1.1, 2, 1, 0x1c1420, 2.6, 1, 0); pieza(2.4, .9, .9, 0x1c1420, 0, .45, .2); pieza(2.2, .06, .7, 0xffd98a, 0, .93, .2);
+  g.add(dj);
+  const luz = new THREE.PointLight(0xffb347, 0, 22); luz.position.set(0, 3.5, -8); g.add(luz);
+  sala = {r, cam, manteles, tapas, flores, asientos, respaldos, moños, dj, luz};
+  let vis = true, arr = false, rot = 0, vel = 0, x0 = 0, t = 0;
   new IntersectionObserver(e => vis = e[0].isIntersecting).observe(host);
-  const medir = () => { const w = host.clientWidth, h = host.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); pintarSala(); };
+  const medir = () => { const w = host.clientWidth, h2 = host.clientHeight; r.setSize(w, h2, false); cam.aspect = w / h2; cam.updateProjectionMatrix(); pintarSala(); };
   medir(); addEventListener('resize', medir);
   host.addEventListener('pointerdown', e => { arr = true; x0 = e.clientX; host.setPointerCapture(e.pointerId); });
-  host.addEventListener('pointermove', e => { if (arr) { vel = (e.clientX - x0) * .006; x0 = e.clientX; rot += vel; } });
+  host.addEventListener('pointermove', e => { if (arr) { rot = Math.max(-.7, Math.min(.7, rot + (e.clientX - x0) * .006)); x0 = e.clientX; } });
   host.addEventListener('pointerup', () => arr = false);
   const calma = matchMedia('(prefers-reduced-motion:reduce)').matches;
   pintarSala();
-  (function bucle() { requestAnimationFrame(bucle); if (!vis) return; if (!arr) { vel *= .95; rot += vel + (calma ? 0 : .002); } g.rotation.y = rot; r.render(s, cam); })();
+  (function bucle() { requestAnimationFrame(bucle); if (!vis) return; if (!arr && !calma) { t += .008; g.rotation.y = rot + Math.sin(t) * .12; } else g.rotation.y = rot; r.render(s, cam); })();
 }
 document.querySelectorAll('input').forEach(i => i.addEventListener('input', pintarSala));
 addEventListener('load', cargarSala);
