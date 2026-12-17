@@ -80,7 +80,7 @@ h1 span:nth-child(3) i{animation-delay:.24s}
 #sala small{position:absolute;left:18px;bottom:10px;background:rgba(255,255,255,.85);padding:4px 10px;border-radius:4px;font-size:14px}
 @media (prefers-reduced-motion:reduce){.luces,h1 span i{animation:none}.r{opacity:1;translate:none;transition:none}}
 footer{background:var(--t);color:#e9dfcf;padding:40px 0;font-size:15px}
-footer a{color:#fff}
+footer a{color:#fff;display:inline-block;min-height:44px;line-height:44px}
 footer b{font:700 22px Georgia,serif;color:#fff;display:block;margin-bottom:6px}
 </style>
 </head>
@@ -200,7 +200,7 @@ let sala = null;
 function pintarSala() {
   if (!sala) return;
   const n = +$('#inv').value, mesas = Math.ceil(n / 10), dj = $('#dj').checked, dec = $('#dec').checked, M = new THREE.Matrix4();
-  $('#salaT').textContent = mesas + ' mesas de 10 personas';
+  $('#salaT').textContent = mesas + ' mesas de 10 personas · arrastrá para girar';
   sala.manteles.count = mesas; sala.sillas.count = mesas * 10; sala.flores.count = dec ? mesas : 0;
   for (let m = 0; m < mesas; m++) {
     const [x, z] = POS[m];
