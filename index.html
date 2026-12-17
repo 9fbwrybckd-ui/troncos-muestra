@@ -45,10 +45,15 @@ h2 em{color:var(--rosa);font-weight:400}
 /* cinta tricolor como su afiche */
 .cinta{background:var(--noche);color:#fff;border-top:8px solid var(--rojo);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;padding:16px 20px;font:700 clamp(14px,3.6vw,19px) system-ui;text-transform:uppercase;letter-spacing:.05em}
 .cinta span+span::before{content:"·";margin-right:22px;color:var(--luz)}
-.fach{display:grid;gap:14px;align-items:center}
-.fach img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 14px 34px -16px rgba(24,36,92,.5)}
-.fach .afiche{max-width:340px;margin:0 auto;border:6px solid #fff}
-@media(min-width:760px){.fach{grid-template-columns:1.3fr 1fr}}
+.fach{display:grid;gap:0;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px -22px rgba(24,36,92,.55);background:#fff}
+.fach img{display:block;width:100%;height:100%;min-height:200px;object-fit:cover}
+.tarj{padding:28px 24px;border-top:8px solid var(--rojo)}
+.tarj h2{font-size:clamp(28px,6vw,40px);margin-bottom:12px}
+.tarj p{margin:0 0 20px}
+.bots{display:flex;flex-wrap:wrap;gap:10px}
+.btn.alt{background:var(--noche)}
+.btn.alt:hover{background:#17295f}
+@media(min-width:760px){.fach{max-width:720px;margin:0 auto}.tarj{padding:40px}}
 /* incluye: lista numerada grande */
 .inc{background:var(--noche);color:#fff}
 .inc h2{color:#fff}
@@ -155,12 +160,17 @@ footer a{color:#fff;display:inline-block;min-height:44px;line-height:44px}
 </div>
 </div></section>
 
-<section><div class="w">
-<span class="kicker">Así los encontrás</span>
-<h2>Km 9, <em>doble vía a La Guardia</em></h2>
+<section class="lleg"><div class="w">
 <div class="fach">
-<img src="img/fachada.webp" alt="Fachada del salón Los Troncos, roja y blanca, con portón amarillo" width="384" height="150">
-<img class="afiche" src="img/logo.webp" alt="Afiche del Salón de Eventos Los Troncos con sus servicios y teléfonos" width="480" height="480">
+<div class="tarj">
+<span class="kicker">Dónde estamos</span>
+<h2>Km 9, doble vía <em>a La Guardia</em></h2>
+<p>Av. Gualberto Villarroel, 2 cuadras antes de la entrada a Balcón 2.<br>Santa Cruz de la Sierra.</p>
+<div class="bots">
+<a class="btn" href="https://www.google.com/maps/search/?api=1&query=Salon+de+Eventos+Los+Troncos+km+9+doble+via+La+Guardia+Santa+Cruz+Bolivia" target="_blank" rel="noopener">Cómo llegar</a>
+<a class="btn alt" href="tel:+59170956114">Llamar al 70956114</a>
+</div>
+</div>
 </div>
 </div></section>
 
